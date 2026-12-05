@@ -10,48 +10,49 @@
 import * as React from "react"
 
 export const Index: Record<string, any> = {
-  "claude-spinner": {
-    name: "claude-spinner",
+  "scratch-reveal": {
+    name: "scratch-reveal",
     description:
-      "A reverse-engineered recreation of the Claude Code CLI's terminal spinner — animated glyph, status label, elapsed time, and token counter.",
+      "Redacted text you scratch away with your cursor or finger to reveal what's underneath.",
     type: "registry:ui",
     files: [
       {
-        path: "registry/components/claude-spinner/claude-spinner.tsx",
+        path: "registry/components/scratch-reveal/scratch-reveal.tsx",
         type: "registry:ui",
         target: "",
       },
     ],
     component: React.lazy(async () => {
-      const mod = await import(
-        "@/registry/components/claude-spinner/claude-spinner.tsx"
-      )
+      const mod =
+        await import("@/registry/components/scratch-reveal/scratch-reveal.tsx")
       const exportName =
         Object.keys(mod).find(
-          (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
-        ) || "claude-spinner"
+          (key) =>
+            typeof mod[key] === "function" || typeof mod[key] === "object"
+        ) || "scratch-reveal"
       return { default: mod.default || mod[exportName] }
     }),
-    categories: ["effects"],
+    categories: ["text"],
     meta: undefined,
   },
-  "claude-spinner-demo": {
-    name: "claude-spinner-demo",
+  "scratch-reveal-demo": {
+    name: "scratch-reveal-demo",
     description: "",
     type: "registry:example",
     files: [
       {
-        path: "registry/examples/claude-spinner-demo.tsx",
+        path: "registry/examples/scratch-reveal-demo.tsx",
         type: "registry:example",
         target: "",
       },
     ],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/examples/claude-spinner-demo.tsx")
+      const mod = await import("@/registry/examples/scratch-reveal-demo.tsx")
       const exportName =
         Object.keys(mod).find(
-          (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
-        ) || "claude-spinner-demo"
+          (key) =>
+            typeof mod[key] === "function" || typeof mod[key] === "object"
+        ) || "scratch-reveal-demo"
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,

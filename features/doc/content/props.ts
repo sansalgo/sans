@@ -1,8 +1,10 @@
+// Prop types for component docs, read by <AutoTypeTable path="features/doc/content/props.ts" />.
+// Export a `<Name>Props` type here for each registered component.
 import type { ComponentProps } from "react"
 
-import type { ClaudeSpinner } from "@/registry/components/claude-spinner"
+import type { ScratchReveal } from "@/registry/components/scratch-reveal"
 
-export type ClaudeSpinnerProps = Omit<
-  ComponentProps<typeof ClaudeSpinner>,
-  keyof Omit<ComponentProps<"div">, "color">
+export type ScratchRevealProps = Omit<
+  ComponentProps<typeof ScratchReveal>,
+  keyof Omit<ComponentProps<"span">, "children">
 >

@@ -1,0 +1,101 @@
+---
+title: Scratch Reveal
+description: Redacted text you scratch away with your cursor or finger to reveal what's underneath.
+createdAt: 2026-12-05
+updatedAt: 2026-12-05
+---
+
+<ComponentPreview name="scratch-reveal-demo" />
+
+## Features
+
+- Works inline: wrap any words in a sentence and they become a redaction bar.
+- Click and drag to scratch, or rub with a finger on touch screens. A fast stroke keeps going even if it slips off the bar.
+- Scratches are kept when the text resizes or reflows, or when `coverColor` changes.
+- The brush has a ragged, grainy edge, and fast strokes are filled in so they leave a continuous scratch.
+- Behaves like a real scratch card: whatever you leave unscratched stays covered. Nothing fades away on its own.
+- `onReveal` fires once enough of the bar has been scratched off (`threshold`), so you can react without changing the bar.
+- The bar takes the current text color by default, so it follows your theme. Set `coverColor` to override it.
+- Hidden before hydration, so the words never flash on load.
+- Accessible: the bar can be reached with <kbd>Tab</kbd>, and <kbd>Enter</kbd> or <kbd>Space</kbd> clears it completely, since keyboard users can't scratch.
+- A single file with no dependencies.
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @sans/scratch-reveal
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add a cn helper</Step>
+
+<ComponentSource src="lib/utils.ts" title="lib/utils.ts" collapsible="false" />
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource name="scratch-reveal" title="components/ui/scratch-reveal.tsx" />
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ScratchReveal } from "@/components/ui/scratch-reveal"
+```
+
+```tsx
+<p>
+  My secret skill is <ScratchReveal>baking sourdough</ScratchReveal>.
+</p>
+```
+
+## Examples
+
+### Custom cover color
+
+```tsx
+<ScratchReveal coverColor="#f43f5e">a surprise</ScratchReveal>
+```
+
+### Bigger brush
+
+A wider brush clears more with each stroke, and a lower threshold fires `onReveal` sooner.
+
+```tsx
+<ScratchReveal brushSize={18} threshold={0.35}>
+  the answer
+</ScratchReveal>
+```
+
+### Reacting to the reveal
+
+```tsx
+<ScratchReveal onReveal={() => confetti()}>you won</ScratchReveal>
+```
+
+## API reference
+
+### ScratchReveal
+
+<AutoTypeTable path="features/doc/content/props.ts" name="ScratchRevealProps" />
+
+## References
+
+- Classified documents with redacted lines, and lottery scratch cards
