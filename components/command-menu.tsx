@@ -148,9 +148,27 @@ const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
 
 export function CommandMenu({
   enabledHotkeys = false,
+  hasBlog = false,
+  hasComponents = false,
 }: {
   enabledHotkeys?: boolean
+  /** Whether blog posts exist; blog links are hidden when false. */
+  hasBlog?: boolean
+  /** Whether component docs exist; component links are hidden when false. */
+  hasComponents?: boolean
 }) {
+  const { menuLinks, portfolioLinks } = useMemo(() => {
+    const hidden = new Set<string>([
+      ...(hasBlog ? [] : ["/blog", "/#blog"]),
+      ...(hasComponents ? [] : ["/components", "/#components"]),
+    ])
+    const visible = (link: CommandLinkItem) => !hidden.has(link.href)
+    return {
+      menuLinks: MENU_LINKS.filter(visible),
+      portfolioLinks: PORTFOLIO_LINKS.filter(visible),
+    }
+  }, [hasBlog, hasComponents])
+
   const router = useRouter()
 
   const { setTheme } = useTheme()
@@ -266,14 +284,14 @@ export function CommandMenu({
 
             <CommandLinkGroup
               heading="Menu"
-              links={MENU_LINKS}
+              links={menuLinks}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
             <CommandLinkGroup
               heading="Portfolio"
-              links={PORTFOLIO_LINKS}
+              links={portfolioLinks}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />

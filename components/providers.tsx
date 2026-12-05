@@ -9,7 +9,17 @@ import { Toaster } from "@/components/base/ui/toast"
 import { TooltipProvider as BaseTooltipProvider } from "@/components/base/ui/tooltip"
 import { KeyboardShortcuts } from "@/components/keyboard-shortcuts"
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  children,
+  hasBlog = false,
+  hasComponents = false,
+}: {
+  children: React.ReactNode
+  /** Whether blog posts exist; gates blog-only shortcuts. */
+  hasBlog?: boolean
+  /** Whether component docs exist; gates component-only shortcuts. */
+  hasComponents?: boolean
+}) {
   return (
     <JotaiProvider>
       <ThemeProvider
@@ -30,7 +40,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             <RadixTooltipProvider>{children}</RadixTooltipProvider>
           </BaseTooltipProvider>
 
-          <KeyboardShortcuts />
+          <KeyboardShortcuts hasBlog={hasBlog} hasComponents={hasComponents} />
         </ProgressProvider>
 
         <Toaster />

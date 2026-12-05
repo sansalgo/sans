@@ -83,9 +83,19 @@ export function getBlogPosts() {
   return getDocsByCategory(BLOG_CATEGORY)
 }
 
+/** Whether any blog post exists; the blog UI is hidden when there are none. */
+export function hasBlogPosts() {
+  return getBlogPosts().length > 0
+}
+
 /** Component docs — docs under the `components/` content folder. */
 export function getComponentDocs() {
   return getDocsByCategory(COMPONENTS_CATEGORY)
+}
+
+/** Whether any component doc exists; the components UI is hidden when there are none. */
+export function hasComponentDocs() {
+  return getComponentDocs().length > 0
 }
 
 export function findNeighbour(docs: Doc[], slug: string) {

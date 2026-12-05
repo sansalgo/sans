@@ -12,6 +12,7 @@ import { META_THEME_COLORS, SITE_INFO, X_HANDLE } from "@/config/site"
 import { fontVariables } from "@/lib/fonts"
 import { JsonLdScript } from "@/lib/json-ld"
 import { Providers } from "@/components/providers"
+import { hasBlogPosts, hasComponentDocs } from "@/features/doc/data/documents"
 import { SiteFooterCad } from "@/components/site-footer-cad"
 import { SiteHeader } from "@/components/site-header"
 import { USER } from "@/features/portfolio/data/user"
@@ -176,7 +177,10 @@ export default function RootLayout({
       )}
 
       <body>
-        <Providers>
+        <Providers
+          hasBlog={hasBlogPosts()}
+          hasComponents={hasComponentDocs()}
+        >
           <NuqsAdapter>
             {/* References:
                 - https://base-ui.com/react/overview/quick-start#portals

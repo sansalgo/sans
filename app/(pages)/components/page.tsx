@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import Link from "next/link"
 import { addQueryParams } from "@/utils/url"
 import { Grip, LayoutDashboard } from "lucide-react"
@@ -92,6 +93,11 @@ export default function Page() {
         sensitivity: "base",
       })
     )
+
+  // The components section is hidden site-wide until one is registered.
+  if (allComponents.length === 0) {
+    notFound()
+  }
 
   const trustedRegistryUrl = addQueryParams(
     "https://ui.shadcn.com/docs/directory",

@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import type { Blog, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
@@ -68,6 +69,11 @@ function getBlogJsonLd(
 
 export default function Page() {
   const allPosts = getBlogPosts()
+
+  // The blog is hidden site-wide until there's at least one post.
+  if (allPosts.length === 0) {
+    notFound()
+  }
 
   return (
     <>

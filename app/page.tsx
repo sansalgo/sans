@@ -5,6 +5,7 @@ import { JSON_LD_ID } from "@/config/json-ld"
 import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { Awards } from "@/features/portfolio/components/awards"
+import { hasBlogPosts, hasComponentDocs } from "@/features/doc/data/documents"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Bookmarks } from "@/features/portfolio/components/bookmarks"
 import { Certifications } from "@/features/portfolio/components/certifications"
@@ -44,11 +45,19 @@ export default function HomePage() {
           <Hello />
           <Separator />
 
-          <Components />
-          <Separator />
+          {hasComponentDocs() && (
+            <>
+              <Components />
+              <Separator />
+            </>
+          )}
 
-          <Blog />
-          <Separator />
+          {hasBlogPosts() && (
+            <>
+              <Blog />
+              <Separator />
+            </>
+          )}
 
           <TechStack />
           <Separator />

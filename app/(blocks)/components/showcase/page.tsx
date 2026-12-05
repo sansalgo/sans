@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Grip, LayoutDashboard } from "lucide-react"
 
@@ -15,6 +16,7 @@ import {
   PageHeadingTagline,
   PageHeadingTitle,
 } from "@/components/page-heading"
+import { hasComponentDocs } from "@/features/doc/data/documents"
 import { Index } from "@/registry/__index__"
 
 import { GridItem } from "./grid-item"
@@ -58,6 +60,10 @@ const demoEntries = Object.values(Index)
   .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }))
 
 export default function ComponentsShowcasePage() {
+  if (!hasComponentDocs()) {
+    notFound()
+  }
+
   return (
     <>
       <JsonLdScript

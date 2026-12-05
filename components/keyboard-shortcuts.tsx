@@ -5,7 +5,13 @@ import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
 
-export function KeyboardShortcuts() {
+export function KeyboardShortcuts({
+  hasBlog = false,
+  hasComponents = false,
+}: {
+  hasBlog?: boolean
+  hasComponents?: boolean
+}) {
   const router = useRouter()
 
   const navigate = (path: string, keys: string) => {
@@ -17,9 +23,11 @@ export function KeyboardShortcuts() {
   }
 
   useHotkeys("g>h", () => navigate("/", "g>h"))
-  useHotkeys("g>c", () => navigate("/components", "g>c"))
+  useHotkeys("g>c", () => navigate("/components", "g>c"), {
+    enabled: hasComponents,
+  })
   useHotkeys("g>b", () => navigate("/blocks", "g>b"))
-  useHotkeys("g>l", () => navigate("/blog", "g>l"))
+  useHotkeys("g>l", () => navigate("/blog", "g>l"), { enabled: hasBlog })
   useHotkeys("g>s", () => navigate("/sponsors", "g>s"))
   useHotkeys("g>t", () => navigate("/testimonials", "g>t"))
 

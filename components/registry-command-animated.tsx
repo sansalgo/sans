@@ -19,7 +19,7 @@ import {
   TabsIndicator,
   TabsList,
   TabsTrigger,
-} from "./base/ui/tabs"
+} from "@/components/geist/tabs"
 import { CopyButton } from "./copy-button"
 import { getIconForPackageManager } from "./icons"
 
@@ -30,7 +30,10 @@ const pmCommands = {
   bun: "bunx --bun",
 }
 
-const registryItemNames = registry.items
+// Typed explicitly: an empty `items` array in registry.json infers as never[].
+const registryItems: { name: string; type: string }[] = registry.items
+
+const registryItemNames = registryItems
   .filter((item) => item.type !== "registry:example")
   .map((item) => item.name)
   .sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))
