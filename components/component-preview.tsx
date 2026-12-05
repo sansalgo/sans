@@ -12,7 +12,7 @@ import {
   TabsIndicator,
   TabsList,
   TabsTrigger,
-} from "@/components/base/ui/tabs"
+} from "@/components/geist/tabs"
 import {
   Tooltip,
   TooltipContent,

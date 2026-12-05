@@ -31,7 +31,7 @@ import {
   TabsIndicator,
   TabsList,
   TabsTrigger,
-} from "@/components/base/ui/tabs"
+} from "@/components/geist/tabs"
 import { Code } from "@/components/base/ui/typography"
 import { Callout } from "@/components/callout"
 import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"

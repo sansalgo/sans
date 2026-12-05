@@ -11,7 +11,7 @@ import {
   TabsIndicator,
   TabsList,
   TabsTrigger,
-} from "@/components/base/ui/tabs"
+} from "@/components/geist/tabs"
 import { CopyButton } from "@/components/copy-button"
 import {
   IconSwap,

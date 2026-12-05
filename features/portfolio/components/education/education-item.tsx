@@ -2,7 +2,7 @@ import { GraduationCapIcon, InfinityIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { IconTile } from "@/components/ui/icon-tile"
-import { Tag } from "@/components/ui/tag"
+import { Tag } from "@/components/geist/tag"
 import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,

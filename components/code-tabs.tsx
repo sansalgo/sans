@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import type { InstallationType } from "@/hooks/use-config"
 import { useConfig } from "@/hooks/use-config"
 
-import { Tabs } from "./base/ui/tabs"
+import { Tabs } from "@/components/geist/tabs"
 
 export function CodeTabs({
   className,

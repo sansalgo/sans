@@ -14,7 +14,7 @@ export const SITE_INFO = {
 
 export const META_THEME_COLORS = {
   light: "#ffffff",
-  dark: "#09090b",
+  dark: "#000000",
 }
 
 // Blocks and Sponsors panels have been removed/hidden from the homepage, so

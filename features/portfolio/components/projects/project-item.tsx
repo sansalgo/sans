@@ -4,7 +4,7 @@ import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react"
 
 import { UTM_PARAMS } from "@/config/site"
 import { IconTile } from "@/components/ui/icon-tile"
-import { Tag } from "@/components/ui/tag"
+import { Tag } from "@/components/geist/tag"
 import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,

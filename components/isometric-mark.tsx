@@ -63,11 +63,11 @@ export function IsometricMark() {
           cy={glow.y}
           r={GLOW_RADIUS}
         >
-          <stop offset="0%" className="dark:[stop-color:#fff]" stopColor="var(--color-zinc-700)" />
+          <stop offset="0%" className="dark:[stop-color:#fff]" stopColor="var(--color-neutral-700)" />
           <stop
             offset="100%"
-            className="dark:[stop-color:var(--color-zinc-600)]"
-            stopColor="var(--color-zinc-400)"
+            className="dark:[stop-color:var(--color-neutral-600)]"
+            stopColor="var(--color-neutral-400)"
             stopOpacity="0"
           />
         </radialGradient>
