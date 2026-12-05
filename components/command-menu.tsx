@@ -12,7 +12,6 @@ import {
   GraduationCapIcon,
   LayersIcon,
   LayoutGridIcon,
-  LineChartIcon,
   MonitorIcon,
   MoonStarIcon,
   NewspaperIcon,
@@ -136,12 +135,6 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     href: "/#bookmarks",
     kind: "page",
     icon: <BookmarkIcon />,
-  },
-  {
-    title: "Insights",
-    href: "/#insights",
-    kind: "page",
-    icon: <LineChartIcon />,
   },
 ]
 

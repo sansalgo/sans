@@ -21,7 +21,6 @@ export function HelloTitle() {
     <>
       <PanelTitle
         id={`${ID}-greeting`}
-        className="font-handwritten leading-none tracking-normal"
         suppressHydrationWarning
       >
         {greeting}
