@@ -47,6 +47,7 @@ import {
 } from "@/features/blog/components/block-letters"
 import { ThemeImage } from "@/features/blog/components/theme-image"
 import { AutoTypeTable } from "@/features/doc/components/auto-type-table"
+import { InstallPrompt } from "@/features/doc/components/install-prompt"
 
 import { mdxCodeBlockComponents } from "./mdx-code-block"
 
@@ -96,10 +97,12 @@ const components: MDXRemoteProps["components"] = {
   TabsListInstallType: () => (
     <TabsList>
       <TabsTrigger value="cli">Command</TabsTrigger>
+      <TabsTrigger value="prompt">Prompt</TabsTrigger>
       <TabsTrigger value="manual">Manual</TabsTrigger>
       <TabsIndicator />
     </TabsList>
   ),
+  InstallPrompt,
   AutoTypeTable: (props) => <AutoTypeTable {...props} generator={generator} />,
 }
 

@@ -5,6 +5,8 @@ import { visit } from "unist-util-visit"
 import type { UnistNode, UnistTree } from "@/types/unist"
 import { Index } from "@/registry/__index__"
 
+import { getInstallPrompt } from "@/features/doc/lib/install-prompt"
+
 import { fixImport } from "./registry"
 
 export function remarkComponent() {
@@ -81,6 +83,16 @@ export function remarkComponent() {
           }
         } catch (error) {
           console.error(error)
+        }
+      }
+
+      if (node.name === "InstallPrompt") {
+        const name = getNodeAttributeByName(node, "name")?.value as string
+        const prompt = getInstallPrompt(name)
+
+        if (prompt && parent && typeof index === "number") {
+          const codeBlock = { type: "code", lang: "text", value: prompt }
+          parent.children.splice(index, 1, codeBlock)
         }
       }
 
