@@ -1,4 +1,8 @@
-import { CircleCheckBigIcon, EraserIcon } from "lucide-react"
+import {
+  CircleCheckBigIcon,
+  EraserIcon,
+  SquareSplitHorizontalIcon,
+} from "lucide-react"
 
 /**
  * Per-component icons, keyed by doc slug. Add an entry whenever a component is
@@ -6,6 +10,7 @@ import { CircleCheckBigIcon, EraserIcon } from "lucide-react"
  */
 const COMPONENT_ICONS: Record<string, React.ReactNode> = {
   "scratch-reveal": <EraserIcon />,
+  "theme-switch": <SquareSplitHorizontalIcon />,
 }
 
 export function ComponentIcon({ slug }: { slug: string }) {

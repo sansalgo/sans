@@ -1,0 +1,126 @@
+---
+title: Theme Switch
+description: A square light/dark toggle whose filled half slides across when the theme changes.
+createdAt: 2026-12-06
+updatedAt: 2026-12-06
+---
+
+<ComponentPreview name="theme-switch-demo" />
+
+## Features
+
+- A square split in two: the filled half sits on the left in light mode and slides to the right in dark mode.
+- The slide uses a smooth ease-in-out over 500ms, and is turned off for people who prefer reduced motion.
+- The icon's position comes from the `dark` class, not React state, so it's correct on the first paint and never flashes before hydration.
+- Animates even with next-themes' `disableTransitionOnChange` turned on.
+- When the new theme matches the OS setting, it switches back to `system`, so the page keeps following the OS.
+- Draws in `currentColor`, so it follows your text color.
+- `ThemeSwitchIcon` is exported too, so you can put the icon in your own button or menu item.
+- A single file. The only dependency is `next-themes`.
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @sans/theme-switch
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="theme-switch" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install next-themes
+```
+
+<Step>Add a cn helper</Step>
+
+<ComponentSource src="lib/utils.ts" title="lib/utils.ts" collapsible="false" />
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource name="theme-switch" title="components/ui/theme-switch.tsx" />
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+The switch needs a next-themes `ThemeProvider` that sets the `dark` class on `<html>`:
+
+```tsx
+import { ThemeProvider } from "next-themes"
+
+<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+  {children}
+</ThemeProvider>
+```
+
+```tsx
+import { ThemeSwitch } from "@/components/ui/theme-switch"
+```
+
+```tsx
+<ThemeSwitch />
+```
+
+## Examples
+
+### Size
+
+The button and the icon size separately.
+
+```tsx
+<ThemeSwitch className="size-12 [&_svg]:size-6" />
+```
+
+### Reacting to the switch
+
+```tsx
+<ThemeSwitch onThemeChange={(theme) => console.log(theme)} />
+```
+
+### Icon only
+
+Use `ThemeSwitchIcon` inside your own button or menu item.
+
+```tsx
+import { ThemeSwitchIcon } from "@/components/ui/theme-switch"
+
+<DropdownMenuItem onClick={toggleTheme}>
+  <ThemeSwitchIcon />
+  Toggle theme
+</DropdownMenuItem>
+```
+
+## API reference
+
+### ThemeSwitch
+
+Also accepts every `button` prop.
+
+<AutoTypeTable path="features/doc/content/props.ts" name="ThemeSwitchProps" />
+
+## References
+
+- [Dark Side](https://toggles.dev) toggle from toggles.dev

@@ -58,4 +58,52 @@ export const Index: Record<string, any> = {
     categories: undefined,
     meta: undefined,
   },
+  "theme-switch": {
+    name: "theme-switch",
+    description:
+      "A square light/dark toggle whose filled half slides across when the theme changes.",
+    type: "registry:ui",
+    files: [
+      {
+        path: "registry/components/theme-switch/theme-switch.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod =
+        await import("@/registry/components/theme-switch/theme-switch.tsx")
+      const exportName =
+        Object.keys(mod).find(
+          (key) =>
+            typeof mod[key] === "function" || typeof mod[key] === "object"
+        ) || "theme-switch"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: ["theme"],
+    meta: undefined,
+  },
+  "theme-switch-demo": {
+    name: "theme-switch-demo",
+    description: "",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/theme-switch-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/examples/theme-switch-demo.tsx")
+      const exportName =
+        Object.keys(mod).find(
+          (key) =>
+            typeof mod[key] === "function" || typeof mod[key] === "object"
+        ) || "theme-switch-demo"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
 }
