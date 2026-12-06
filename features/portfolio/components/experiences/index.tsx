@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "lucide-react"
 
-import { Button } from "@/components/base/ui/button"
+import { EinkButton } from "@/components/geist/eink-button"
 import {
   Collapsible,
   CollapsibleContent,
@@ -43,9 +43,8 @@ export function Experiences() {
           <div className="-mt-px flex items-center justify-center py-4">
             <CollapsibleTrigger
               render={
-                <Button
-                  className="gap-2 pr-2.5 pl-3 shadow-[inset_0_0_1px] shadow-foreground/20"
-                  variant="secondary"
+                <EinkButton
+                  className="gap-2 pr-2.5 pl-3"
                   size="sm"
                 >
                   <span className="hidden group-data-closed/collapsible:block">
@@ -57,7 +56,7 @@ export function Experiences() {
                   </span>
 
                   <ChevronDownIcon className="group-data-open/collapsible:rotate-180" />
-                </Button>
+                </EinkButton>
               }
             />
           </div>

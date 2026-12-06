@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
 // Kept under the IntroItem* slot naming; the tile itself is shared site-wide.
-export { IconTile as IntroItemIcon } from "@/components/ui/icon-tile"
+export { IconTile as IntroItemIcon } from "@/components/geist/icon-tile"
 
 export function IntroItem({
   className,

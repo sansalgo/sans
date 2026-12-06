@@ -1,7 +1,7 @@
 import { GraduationCapIcon, InfinityIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { IconTile } from "@/components/ui/icon-tile"
+import { IconTile } from "@/components/geist/icon-tile"
 import { Tag } from "@/components/geist/tag"
 import {
   Collapsible,
@@ -25,14 +25,14 @@ export function EducationItem({ item }: { item: Education }) {
         className="pointer-events-none absolute bottom-0 left-3 hidden size-4 bg-background group-last/education-item:flex"
         aria-hidden
       >
-        <span className="size-full -translate-y-2.25 rounded-bl-sm border-b border-l" />
+        <span className="size-full -translate-y-2.25 border-b border-l" />
       </div>
 
       <Collapsible defaultOpen={item.isExpanded} disabled={!item.description}>
         <CollapsibleTrigger
           className={cn(
             "group block w-full text-left",
-            "relative before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:-z-1 before:rounded-lg before:transition-[background-color] before:ease-out hover:before:bg-accent-muted",
+            "relative before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:-z-1 before:transition-[background-color] before:ease-out hover:before:bg-accent-muted",
             "outline-none focus-visible:before:inset-ring-2 focus-visible:before:inset-ring-ring/50",
             "data-disabled:before:content-none"
           )}

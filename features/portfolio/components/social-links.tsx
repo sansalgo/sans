@@ -1,7 +1,7 @@
 import { addQueryParams } from "@/utils/url"
 
 import { UTM_PARAMS } from "@/config/site"
-import { Button } from "@/components/base/ui/button"
+import { EinkButton } from "@/components/geist/eink-button"
 import {
   Tooltip,
   TooltipContent,
@@ -13,7 +13,7 @@ import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
 export function SocialLinks() {
   return (
-    <Panel>
+    <Panel className="screen-line-bottom-none screen-line-top-none">
       <h2 className="sr-only">Social Links</h2>
 
       <PanelContent>
@@ -23,9 +23,8 @@ export function SocialLinks() {
               <Tooltip>
                 <TooltipTrigger
                   render={
-                    <Button
-                      className="text-foreground/80 shadow-none [&_svg:not([class*='size-'])]:size-4.5"
-                      variant="outline"
+                    <EinkButton
+                      className="[&_svg:not([class*='size-'])]:size-4.5"
                       size="icon-sm"
                       nativeButton={false}
                       render={

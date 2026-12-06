@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/base/ui/button"
+import { EinkButton } from "@/components/geist/eink-button"
 import {
   ComponentItem,
   ComponentItemDot,
@@ -69,16 +69,15 @@ export function Components() {
       </div>
 
       <div className="screen-line-top flex justify-center py-4">
-        <Button
-          className="gap-2 pr-2.5 pl-3 shadow-[inset_0_0_1px] shadow-foreground/20"
-          variant="secondary"
+        <EinkButton
+          className="gap-2 pr-2.5 pl-3"
           size="sm"
           nativeButton={false}
           render={<Link href="/components" />}
         >
           All components
           <ArrowRightIcon />
-        </Button>
+        </EinkButton>
       </div>
     </Panel>
   )

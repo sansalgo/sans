@@ -1,7 +1,7 @@
 import { format } from "date-fns"
 import { Crown, Paperclip } from "lucide-react"
 
-import { IconTile } from "@/components/ui/icon-tile"
+import { IconTile } from "@/components/geist/icon-tile"
 import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,

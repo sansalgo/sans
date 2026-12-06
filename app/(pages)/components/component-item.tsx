@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
-import { IconTile } from "@/components/ui/icon-tile"
+import { IconTile } from "@/components/geist/icon-tile"
 
 export function ComponentItem({
   className,

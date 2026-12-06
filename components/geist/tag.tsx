@@ -10,7 +10,10 @@ import { cn } from "@/lib/utils"
  */
 function Tag({ className, ...props }: React.ComponentProps<typeof BaseTag>) {
   return (
-    <BaseTag className={cn("bg-surface dark:bg-surface", className)} {...props} />
+    <BaseTag
+      className={cn("rounded-none bg-surface dark:bg-surface", className)}
+      {...props}
+    />
   )
 }
 
