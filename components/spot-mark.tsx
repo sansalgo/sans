@@ -158,7 +158,7 @@ const rain = (ticks: number): Step => {
 /** Conway's life, seeded from the frame plus a few random cells. */
 const life = (generations: number): Step => {
   let cells: Uint8Array | null = null
-  let previous = new Uint8Array(SIZE)
+  let previous: Uint8Array = new Uint8Array(SIZE)
   return (frame, t) => {
     if (!cells) {
       cells = Uint8Array.from(frame, (level) => (level === ON ? 1 : 0))
