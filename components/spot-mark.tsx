@@ -26,9 +26,9 @@ const WORD = [
 
 const COLS = 41
 const ROWS = 21
-// The figure's shape. 41 × 21 cells come within 2% of it; the grid is centred
-// in whatever is left over, so dots stay square.
-const ASPECT = 1.91
+// The figure's shape: exactly the grid's, so the dots fill it edge to edge
+// and stay square.
+const ASPECT = COLS / ROWS
 const SIZE = COLS * ROWS
 
 // Milliseconds per scene frame.
@@ -400,53 +400,30 @@ const LEVEL_VALUE = [0, 0.45, 1]
 // Seconds for a dot to ramp fully up or down.
 const RISE = 0.08
 const FALL = 0.18
-// Seconds for the twinkle to ease in after the still first frame.
-const TWINKLE_IN = 1.5
 // Opacity steps; dots are batched into one fill per step.
 const ALPHA_STEPS = 24
 
 // The helpers below are serialized via `.toString()` into the pre-hydration
 // script, so they must stay self-contained: globals and arguments only.
 
-/** A whole-device-pixel grid, centred in the canvas. */
+/**
+ * Dot edges in whole device pixels, spanning the canvas edge to edge with no
+ * gap: dot k runs from edges[k] to edges[k + 1].
+ */
 function gridLayout(width: number, height: number, cols: number, rows: number) {
-  const pitch = Math.max(1, Math.floor(Math.min(width / cols, height / rows)))
-  return {
-    pitch,
-    originX: Math.floor((width - pitch * cols) / 2),
-    originY: Math.floor((height - pitch * rows) / 2),
+  const edges = (length: number, count: number) => {
+    const cell = length / count
+    return Array.from({ length: count + 1 }, (_, k) => Math.round(k * cell))
   }
+  return { xs: edges(width, cols), ys: edges(height, rows) }
 }
 
-type DotLook = { size: number; bucket: number }
-
 /**
- * One dot's snapped size and opacity step, from its brightness (0–1), its
- * twinkle wave (−1–1) and its switch-on kick (0–1). The size keeps the
- * cell's parity, so the dot centres on whole pixels.
+ * A dot's opacity step from its brightness (0–1): every pixel is the same
+ * square, only its brightness changes, and unlit dots are not drawn.
  */
-function dotLook(
-  v: number,
-  wave: number,
-  kick: number,
-  sparkle: boolean,
-  pitch: number,
-  steps: number,
-  out: DotLook
-) {
-  // Unlit dots shimmer more than lit ones, so the mark stays legible.
-  const amp = 0.4 * (1 - v * 0.65)
-  let size = pitch * (0.3 + 0.56 * v) * (1 - amp * (0.5 - 0.5 * wave))
-  let alpha = 0.16 + 0.84 * v + 0.08 * wave
-  if (sparkle) alpha += 0.3 * Math.max(0, wave) * (1 - v)
-  size *= 1 + kick * 0.15
-  alpha += kick * 0.3
-  const odd = pitch % 2
-  out.size = Math.min(
-    pitch,
-    Math.max(0, 2 * Math.round((size - odd) / 2) + odd)
-  )
-  out.bucket = Math.round(Math.min(1, alpha) * steps)
+function dotBucket(v: number, steps: number) {
+  return Math.round(Math.min(1, v) * steps)
 }
 
 /**
@@ -463,7 +440,7 @@ function paintStill(
   rows: number,
   steps: number,
   layout: typeof gridLayout,
-  look: typeof dotLook
+  look: typeof dotBucket
 ) {
   try {
     const canvas = document.getElementById(id) as HTMLCanvasElement | null
@@ -473,27 +450,20 @@ function paintStill(
     const ratio = window.devicePixelRatio || 1
     canvas.width = Math.round(rect.width * ratio)
     canvas.height = Math.round(rect.height * ratio)
-    const { pitch, originX, originY } = layout(
-      canvas.width,
-      canvas.height,
-      cols,
-      rows
-    )
+    const { xs, ys } = layout(canvas.width, canvas.height, cols, rows)
     ctx.fillStyle = getComputedStyle(canvas).color
-    const out = { size: 0, bucket: 0 }
     const levels = winter() ? stills.winter : stills.usual
     for (let i = 0; i < levels.length; i++) {
-      look(values[+levels[i]], 0, 0, false, pitch, steps, out)
-      if (!out.size || out.bucket <= 0) continue
+      const bucket = look(values[+levels[i]], steps)
+      if (bucket <= 0) continue
       const c = i % cols
       const r = (i - c) / cols
-      const inset = (pitch - out.size) / 2
-      ctx.globalAlpha = out.bucket / steps
+      ctx.globalAlpha = bucket / steps
       ctx.fillRect(
-        originX + c * pitch + inset,
-        originY + r * pitch + inset,
-        out.size,
-        out.size
+        xs[c],
+        ys[r],
+        xs[c + 1] - xs[c],
+        ys[r + 1] - ys[r]
       )
     }
   } catch {}
@@ -509,7 +479,7 @@ function getStillScript(id: string) {
     ROWS,
     ALPHA_STEPS,
     gridLayout.toString(),
-    dotLook.toString(),
+    dotBucket.toString(),
   ]
   return `(${paintStill.toString()})(${args.join(",")})`
 }
@@ -517,7 +487,6 @@ function getStillScript(id: string) {
 export function SpotMark({ className }: { className?: string }) {
   const canvasId = `spot-mark-${useId()}`
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const labelRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -526,27 +495,11 @@ export function SpotMark({ className }: { className?: string }) {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-    // Per-dot character, fixed for the life of the figure.
-    const phase = Float32Array.from(
-      { length: SIZE },
-      () => Math.random() * Math.PI * 2
-    )
-    const rate = Float32Array.from(
-      { length: SIZE },
-      () => 0.55 + Math.random() * 0.9
-    )
-    // About one dot in twelve sparkles when it twinkles.
-    const sparkle = Uint8Array.from({ length: SIZE }, () =>
-      Math.random() > 0.92 ? 1 : 0
-    )
-
     // Animated state.
     const winter = isChristmas()
     // Starts from the same still the pre-hydration script painted.
     const still = winter ? WINTER : MARK
     const value = Float32Array.from(still, (level) => LEVEL_VALUE[level])
-    const kick = new Float32Array(SIZE)
-    let time = 0
 
     // Scene state.
     const frame = still.slice()
@@ -558,44 +511,29 @@ export function SpotMark({ className }: { className?: string }) {
     let start = 0
     let tick = 0
 
-    // Layout, all in device pixels.
-    let pitch = 0
-    let originX = 0
-    let originY = 0
+    // Layout: each dot's edges, in device pixels.
+    let xs: number[] = []
+    let ys: number[] = []
     let color = "currentColor"
 
-    // Per-frame scratch: each dot's snapped size, bucketed by opacity step.
-    const dotSize = new Uint16Array(SIZE)
+    // Per-frame scratch: dots bucketed by opacity step.
     const bucketOf = new Uint8Array(SIZE)
     const bucketCount = new Uint16Array(ALPHA_STEPS + 1)
     const bucketNext = new Uint16Array(ALPHA_STEPS + 1)
     const order = new Uint16Array(SIZE)
-    const look: DotLook = { size: 0, bucket: 0 }
 
     const draw = () => {
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      if (!pitch) return
+      if (!xs.length) return
 
-      // The twinkle eases in, so the first frame is the still pre-hydration one.
-      const twinkle = reduce ? 0 : Math.min(1, time / TWINKLE_IN)
       bucketCount.fill(0)
       for (let i = 0; i < SIZE; i++) {
         bucketOf[i] = 0
-        const wave = twinkle * Math.sin(phase[i] + time * 1.35 * rate[i])
-        dotLook(
-          value[i],
-          wave,
-          kick[i],
-          sparkle[i] === 1,
-          pitch,
-          ALPHA_STEPS,
-          look
-        )
-        if (!look.size || look.bucket <= 0) continue
-        dotSize[i] = look.size
-        bucketOf[i] = look.bucket
-        bucketCount[look.bucket]++
+        const bucket = dotBucket(value[i], ALPHA_STEPS)
+        if (bucket <= 0) continue
+        bucketOf[i] = bucket
+        bucketCount[bucket]++
       }
 
       // Counting sort by bucket, so each opacity is one path and one fill.
@@ -620,13 +558,11 @@ export function SpotMark({ className }: { className?: string }) {
           const i = order[k]
           const c = i % COLS
           const r = (i - c) / COLS
-          const s = dotSize[i]
-          const inset = (pitch - s) / 2
           ctx.rect(
-            originX + c * pitch + inset,
-            originY + r * pitch + inset,
-            s,
-            s
+            xs[c],
+            ys[r],
+            xs[c + 1] - xs[c],
+            ys[r + 1] - ys[r]
           )
         }
         ctx.fill()
@@ -646,17 +582,10 @@ export function SpotMark({ className }: { className?: string }) {
         step = scene.phases[phaseIndex]()
       }
       tick += 1
-      for (let i = 0; i < SIZE; i++) {
-        if (frame[i] > shown[i]) kick[i] = 1
-        shown[i] = frame[i]
-      }
-      if (labelRef.current) {
-        labelRef.current.textContent = `${scene.name} · ${String(tick % 10000).padStart(4, "0")}`
-      }
+      shown.set(frame)
     }
 
     const update = (dt: number) => {
-      time += dt
       for (let i = 0; i < SIZE; i++) {
         const target = LEVEL_VALUE[shown[i]]
         const v = value[i]
@@ -664,15 +593,14 @@ export function SpotMark({ className }: { className?: string }) {
           target > v
             ? Math.min(target, v + dt / RISE)
             : Math.max(target, v - dt / FALL)
-        kick[i] = Math.max(0, kick[i] - dt / 0.25)
       }
     }
 
-    /** Sizes the backing store to the canvas's device pixels and lays out a whole-pixel grid. */
+    /** Sizes the backing store to the canvas's device pixels and lays out an edge-to-edge grid. */
     const layout = (width: number, height: number) => {
       if (canvas.width !== width) canvas.width = width
       if (canvas.height !== height) canvas.height = height
-      ;({ pitch, originX, originY } = gridLayout(width, height, COLS, ROWS))
+      ;({ xs, ys } = gridLayout(width, height, COLS, ROWS))
       draw()
     }
 
@@ -727,8 +655,11 @@ export function SpotMark({ className }: { className?: string }) {
       let last = performance.now()
       let pending = 0
       const loop = (now: number) => {
-        const dt = Math.min(0.05, (now - last) / 1000)
-        last = now
+        // A frame's timestamp is when the frame began, which can be earlier
+        // than the performance.now() the loop started from: clamp at 0, or a
+        // negative step flashes every dot the wrong way.
+        const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
+        last = Math.max(last, now)
         pending += dt * 1000
         while (pending >= TICK) {
           pending -= TICK
@@ -773,12 +704,6 @@ export function SpotMark({ className }: { className?: string }) {
           suppressHydrationWarning
         />
         <InlineScript html={getStillScript(canvasId)} />
-      </div>
-
-      <div className="mt-2 h-4 font-mono text-xs leading-none text-[color-mix(in_oklab,var(--muted-foreground)_60%,var(--background))] tabular-nums select-none sm:mt-3">
-        <span ref={labelRef} aria-hidden>
-          mark · 0000
-        </span>
       </div>
     </div>
   )
