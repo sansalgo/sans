@@ -7,41 +7,76 @@ import { cn } from "@/lib/utils"
 
 type Theme = "light" | "dark"
 
+const MOTION =
+  "motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.77,0,0.175,1)]"
+
+/** Rotates a shape around its own center. */
+const SPIN = "origin-center [transform-box:fill-box]"
+
 /**
- * A square split in two. The filled half sits on the left in light mode and
- * slides to the right in dark mode.
+ * An eight-pointed star (a square and a diamond of the same size) with a
+ * diamond ring cut out of it and a small diamond in the middle.
  *
- * The position comes from the `dark:` variant, not from React state, so the
+ * On a theme change the star (its square and diamond together) turns a
+ * quarter-turn clockwise (back again when switching back), while the ring and
+ * the center diamond stay still. The star is symmetric under a quarter-turn,
+ * so the icon lands back in its starting pose, while the colors fade over to
+ * the new theme mid-spin. The ring is cut out with a mask, so whatever sits
+ * behind the icon shows through it.
+ *
+ * The rotation comes from the `dark:` variant, not from React state, so the
  * icon is correct on the first paint and never flashes before hydration.
- * `transition-transform!` beats the `transition: none !important` that
- * next-themes injects while switching (`disableTransitionOnChange`).
+ * The `!` transitions beat the `transition: none !important` that next-themes
+ * injects while switching (`disableTransitionOnChange`).
  */
 function ThemeSwitchIcon({ className, ...props }: React.ComponentProps<"svg">) {
+  const maskId = React.useId()
+
   return (
     <svg
       data-slot="theme-switch-icon"
       viewBox="0 0 16 16"
-      fill="none"
-      className={cn("size-4", className)}
+      fill="currentColor"
+      className={cn("size-4.5 motion-safe:transition-colors!", MOTION, className)}
       aria-hidden
       {...props}
     >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="14.5"
-        height="14.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <rect
-        x="0.75"
-        y="0.75"
-        width="7.25"
-        height="14.5"
-        fill="currentColor"
-        className="motion-safe:transition-transform! motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.77,0,0.175,1)] dark:translate-x-[7.25px]"
-      />
+      <mask
+        id={maskId}
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="16"
+        height="16"
+      >
+        <rect width="16" height="16" fill="white" />
+        <path d="M8 2.7 13.3 8 8 13.3 2.7 8Z" fill="black" />
+      </mask>
+      <g mask={`url(#${maskId})`}>
+        <rect
+          x="2.343"
+          y="2.343"
+          width="11.314"
+          height="11.314"
+          className={cn(
+            SPIN,
+            "motion-safe:transition-[rotate]! dark:rotate-90",
+            MOTION
+          )}
+        />
+        <rect
+          x="2.343"
+          y="2.343"
+          width="11.314"
+          height="11.314"
+          className={cn(
+            SPIN,
+            "rotate-45 motion-safe:transition-[rotate]! dark:rotate-135",
+            MOTION
+          )}
+        />
+      </g>
+      <path d="M8 5.4 10.6 8 8 10.6 5.4 8Z" />
     </svg>
   )
 }
