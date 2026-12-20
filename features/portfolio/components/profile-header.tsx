@@ -1,9 +1,7 @@
-import { AvatarLights } from "@/features/portfolio/components/avatar-lights"
 import { USER } from "@/features/portfolio/data/user"
 
 import { SpotMark } from "@/components/spot-mark"
 
-import { AvatarLightsToggle } from "./avatar-lights-toggle"
 import { FlipSentences } from "./flip-sentences"
 import {
   ResponsiveName,
@@ -29,12 +27,26 @@ export function ProfileHeader() {
 
       <div className="flex flex-col">
         <div className="screen-line-top mt-auto shrink-0 border-r border-line">
-          <AvatarLightsToggle className="group/avatar-lights-toggle mx-0.5 my-0.75 flex outline-none">
-            <AvatarLights
-              className="ring-border ring-offset-background group-focus-visible/avatar-lights-toggle:ring-1 group-focus-visible/avatar-lights-toggle:ring-offset-2"
-              variants={USER.avatarVariants}
-            />
-          </AvatarLightsToggle>
+          <div className="mx-0.5 my-0.75 flex">
+            <div className="relative size-30 rounded-full min-[24rem]:size-32 sm:size-40">
+              <img
+                className="block size-full rounded-[inherit] object-cover select-none dark:hidden"
+                src={USER.avatarVariants.light}
+                alt="Avatar"
+                fetchPriority="high"
+              />
+              <img
+                className="hidden size-full rounded-[inherit] object-cover select-none dark:block"
+                src={USER.avatarVariants.dark}
+                alt="Avatar"
+                fetchPriority="high"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 rounded-[inherit] inset-ring-1 inset-ring-line"
+                aria-hidden
+              />
+            </div>
+          </div>
         </div>
       </div>
 

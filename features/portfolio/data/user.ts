@@ -35,10 +35,8 @@ export const USER: User = {
 `,
   avatar: "/s-profile-light-off.png",
   avatarVariants: {
-    lightOff: "/s-profile-light-off.png",
-    lightOn: "/s-profile-light-on.png",
-    darkOff: "/s-profile-dark-off.png",
-    darkOn: "/s-profile-dark-on.png",
+    light: "/s-profile-light-off.png",
+    dark: "/s-profile-dark-off.png",
   },
   ogImage: "/s-profile-light-off.png",
   timeZone: "Asia/Calcutta",
