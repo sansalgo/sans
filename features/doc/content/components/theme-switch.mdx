@@ -1,6 +1,6 @@
 ---
 title: Theme Switch
-description: A light/dark toggle whose eight-pointed star spins a quarter-turn as the colors swap.
+description: A light/dark toggle whose eight-pointed star spins a quarter-turn when the theme changes.
 createdAt: 2026-12-06
 updatedAt: 2026-12-20
 ---
@@ -9,7 +9,7 @@ updatedAt: 2026-12-20
 
 ## Features
 
-- An eight-pointed star with a diamond ring cut out of it and a solid diamond in the middle. On every switch the star turns a quarter-turn and lands back where it started, with the center held still, while the colors fade over to the new theme.
+- An eight-pointed star with a diamond ring cut out of it and a solid diamond in the middle. On every switch the star turns a quarter-turn and lands back where it started, with the center held still.
 - The spin uses a smooth ease-in-out over 700ms, and is turned off for people who prefer reduced motion.
 - The icon's rotation comes from the `dark` class, not React state, so it's correct on the first paint and never flashes before hydration.
 - Animates even with next-themes' `disableTransitionOnChange` turned on.

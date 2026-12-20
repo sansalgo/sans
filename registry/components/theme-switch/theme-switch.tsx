@@ -20,9 +20,8 @@ const SPIN = "origin-center [transform-box:fill-box]"
  * On a theme change the star (its square and diamond together) turns a
  * quarter-turn clockwise (back again when switching back), while the ring and
  * the center diamond stay still. The star is symmetric under a quarter-turn,
- * so the icon lands back in its starting pose, while the colors fade over to
- * the new theme mid-spin. The ring is cut out with a mask, so whatever sits
- * behind the icon shows through it.
+ * so the icon lands back in its starting pose. The ring is cut out with a
+ * mask, so whatever sits behind the icon shows through it.
  *
  * The rotation comes from the `dark:` variant, not from React state, so the
  * icon is correct on the first paint and never flashes before hydration.
@@ -37,7 +36,7 @@ function ThemeSwitchIcon({ className, ...props }: React.ComponentProps<"svg">) {
       data-slot="theme-switch-icon"
       viewBox="0 0 16 16"
       fill="currentColor"
-      className={cn("size-4.5 motion-safe:transition-colors!", MOTION, className)}
+      className={cn("size-4.5", className)}
       aria-hidden
       {...props}
     >
